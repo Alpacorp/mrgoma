@@ -1091,9 +1091,40 @@ export default function Checkout() {
                     ))}
                   </ul>
                 )}
-                <div className="mt-4 grid gap-2">
+                {/* The buyer accepts the terms and the refund & warranty policy
+                    before paying (064). Above the button, so it is read before
+                    the click; the links open a new tab so the cart and the
+                    choices made here stay put. */}
+                <p
+                  id="checkout-legal-consent"
+                  className="mt-4 rounded-md bg-gray-100 p-3 text-xs leading-relaxed text-gray-600"
+                >
+                  By completing your purchase, you agree to our{' '}
+                  <IntentPrefetchLink
+                    href="/legal-policies#terms"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-medium text-green-700 underline underline-offset-2 hover:text-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm"
+                  >
+                    Terms &amp; Conditions
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </IntentPrefetchLink>{' '}
+                  and{' '}
+                  <IntentPrefetchLink
+                    href="/legal-policies#refund-warranty"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-medium text-green-700 underline underline-offset-2 hover:text-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm"
+                  >
+                    Refund &amp; Warranty Policy
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </IntentPrefetchLink>
+                  .
+                </p>
+                <div className="mt-3 grid gap-2">
                   <button
                     type="button"
+                    aria-describedby="checkout-legal-consent"
                     onClick={proceedToPayment}
                     className="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-green-600 px-5 py-2.5 text-base font-semibold text-white shadow-sm hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={

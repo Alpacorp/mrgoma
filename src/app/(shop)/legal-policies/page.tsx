@@ -13,7 +13,7 @@ export default function LegalPoliciesPage() {
         <h1 className="text-3xl sm:text-4xl font-bold text-[#9dfb40]">
           Website Legal Policies – MrGoma Tires
         </h1>
-        <p className="mt-2 text-sm text-gray-400">Last updated: Aug 26, 2025</p>
+        <p className="mt-2 text-sm text-gray-400">Last updated: Dec 12, 2026</p>
         <nav aria-label="On this page" className="mt-4">
           <ul className="flex flex-wrap gap-3 text-sm">
             <li>
@@ -218,7 +218,14 @@ export default function LegalPoliciesPage() {
               </li>
               <li>
                 <strong>Process:</strong> To request a refund, exchange, or warranty service, please
-                contact your original service location with proof of purchase.
+                contact MrGoma Tires with proof of purchase. For warranty claims, customers must
+                retain the affected tires and provide photographs and relevant supporting
+                documentation. MrGoma Tires may require the return of the tires for inspection to
+                determine warranty eligibility. Prepaid return labels will be provided when a return
+                is required for warranty evaluation of online purchases. If the tires are discarded,
+                destroyed, or otherwise unavailable for inspection, the warranty claim may be denied
+                if the alleged defect cannot be verified through other reliable evidence. For safety
+                reasons, discontinue use of any tire suspected of being defective.
               </li>
             </ol>
             <p className="mt-6">

@@ -607,3 +607,33 @@ describe('nearest pickup store (feature 043)', () => {
     expect(store().value).toBe('');
   });
 });
+
+/**
+ * The buyer has to be told, before paying, that the purchase accepts the terms
+ * and the refund & warranty policy (064). A warranty dispute leans on this
+ * line, so it is asserted rather than left to review.
+ */
+describe('Checkout legal consent note', () => {
+  it('sits before the payment button and links to both policies', () => {
+    renderCheckout();
+
+    const note = screen.getByText(/by completing your purchase, you agree to our/i);
+    expect(note).toHaveTextContent(
+      'By completing your purchase, you agree to our Terms & Conditions (opens in a new tab) and Refund & Warranty Policy (opens in a new tab).'
+    );
+    // Read before the click: the note comes first in the document.
+    expect(
+      note.compareDocumentPosition(submitButton()) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(submitButton()).toHaveAttribute('aria-describedby', note.id);
+
+    const terms = screen.getByRole('link', { name: /terms & conditions/i });
+    const refund = screen.getByRole('link', { name: /refund & warranty policy/i });
+    expect(terms).toHaveAttribute('href', '/legal-policies#terms');
+    expect(refund).toHaveAttribute('href', '/legal-policies#refund-warranty');
+    for (const link of [terms, refund]) {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    }
+  });
+});
