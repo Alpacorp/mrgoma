@@ -80,3 +80,21 @@ describe('legal policies — visitor city (feature 043, FR8)', () => {
     expect(text).toMatch(/do not store your location/i);
   });
 });
+
+/**
+ * The warranty process asks the customer to keep the tires for inspection
+ * (064). The wording was supplied by the business for a warranty dispute, so
+ * it is pinned word for word: trimming it should fail loudly.
+ */
+describe('legal policies — refund & warranty process', () => {
+  it('states the warranty process exactly as approved', () => {
+    const { container } = render(<LegalPoliciesPage />);
+    const section = container.querySelector('#refund-warranty');
+    const text = (section?.textContent ?? '').replace(/\s+/g, ' ');
+
+    expect(text).toContain(
+      'Process: To request a refund, exchange, or warranty service, please contact MrGoma Tires with proof of purchase. For warranty claims, customers must retain the affected tires and provide photographs and relevant supporting documentation. MrGoma Tires may require the return of the tires for inspection to determine warranty eligibility. Prepaid return labels will be provided when a return is required for warranty evaluation of online purchases. If the tires are discarded, destroyed, or otherwise unavailable for inspection, the warranty claim may be denied if the alleged defect cannot be verified through other reliable evidence. For safety reasons, discontinue use of any tire suspected of being defective.'
+    );
+    expect(text).not.toMatch(/original service location/i);
+  });
+});
