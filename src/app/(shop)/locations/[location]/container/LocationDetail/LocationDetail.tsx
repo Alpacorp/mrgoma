@@ -75,23 +75,24 @@ export default function LocationDetail({ location }: Props) {
 
   return (
     <main className="bg-[#0a0a0a] text-white min-h-screen">
-      {/* Breadcrumb */}
+      {/* Breadcrumb. The slashes are CSS, not text: Google was listing these
+          pages as "Home / Locations / Cutler Bay" in its results (065). */}
       <nav className="border-b border-white/8" aria-label="Breadcrumb">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 py-4">
-          <ol className="flex items-center gap-2 text-sm text-gray-400">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-400 [&>li+li]:before:mr-2 [&>li+li]:before:text-white/20 [&>li+li]:before:content-['/'_/_'']">
             <li>
               <Link href="/" className="hover:text-[#9dfb40] transition-colors">
                 Home
               </Link>
             </li>
-            <li className="text-white/20">/</li>
             <li>
               <Link href="/locations" className="hover:text-[#9dfb40] transition-colors">
                 Locations
               </Link>
             </li>
-            <li className="text-white/20">/</li>
-            <li className="text-white font-medium">{location.name}</li>
+            <li aria-current="page" className="text-white font-medium">
+              {location.name}
+            </li>
           </ol>
         </div>
       </nav>

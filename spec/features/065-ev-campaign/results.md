@@ -31,6 +31,17 @@ This branch and `main` (8af89a5) side by side, both local, 12 pages: home,
   guide would not have been in the sitemap. It now reads `guidesConfig`, and
   `sitemap.test.ts` checks guides, services and stores.
 
+## What Google shows today (client's screenshot, 2026-12-22)
+
+Searching "mrgoma tires" lists the home page as "Mr. Goma Tires - Miami". That
+is Google's own title: the string is nowhere in this repository, and ours names
+both cities. Likely source: directories that list the shop that way (not
+confirmed). It cannot be forced, only reinforced.
+
+The links under it read "Home / Locations / Cutler Bay" — our breadcrumb,
+slashes included. On store and service pages the slashes are now drawn in CSS, so
+the page text no longer contains that string. Google decides what to show.
+
 Not measured: rankings. Compare "used tires miami" and "used tires orlando" in
 Search Console 2–4 weeks after the deploy.
 

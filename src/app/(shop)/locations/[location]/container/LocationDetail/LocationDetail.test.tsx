@@ -64,3 +64,18 @@ describe('the store heading', () => {
     }
   });
 });
+
+/**
+ * Google listed the stores as "Home / Locations / Cutler Bay" (065): it was
+ * reading the breadcrumb, slashes included. They are drawn in CSS now.
+ */
+describe('the breadcrumb', () => {
+  it('has no slashes in its text and marks the current page', () => {
+    render(<LocationDetail location={store} />);
+    const trail = screen.getByRole('navigation', { name: 'Breadcrumb' });
+
+    expect(trail.textContent).not.toContain('/');
+    expect(trail.querySelector('[aria-current="page"]')).toHaveTextContent(store.name);
+    expect(trail.querySelectorAll('li')).toHaveLength(3);
+  });
+});
