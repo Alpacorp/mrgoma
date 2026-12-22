@@ -23,6 +23,9 @@ export function buildStoreDirectory(): string {
     .map(loc =>
       [
         `**MrGoma Tires – ${loc.name}**`,
+        // The address of some Miami stores names another city (Hialeah, Coral
+        // Gables), so "where are you in Miami?" needs the city said outright.
+        `City: ${loc.city}`,
         `Address: ${loc.address}`,
         `Phone: ${loc.phone}`,
         // Emitted alongside the printed phone so the assistant never has to

@@ -124,7 +124,7 @@ describe('the sitemap and the pages it publishes agree', () => {
    */
   it('builds its dynamic routes from the same slugs the pages use', () => {
     expect(servicesConfig.length).toBe(8);
-    expect(guides.length).toBe(7);
+    expect(guides.length).toBe(8);
     expect(locationsConfig.length).toBe(7);
     for (const slug of [...servicesConfig, ...guides, ...locationsConfig].map(item => item.slug)) {
       expect(slug).toMatch(/^[a-z0-9-]+$/);

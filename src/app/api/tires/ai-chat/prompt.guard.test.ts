@@ -101,3 +101,45 @@ describe('tire sets come from the app, not the model (044)', () => {
     expect(section).toMatch(/You cannot add anything to the cart and nothing is reserved/);
   });
 });
+
+describe('questions about how we work are answered, not searched (065)', () => {
+  const policies = PROMPT.slice(
+    PROMPT.indexOf('## STORE POLICIES'),
+    PROMPT.indexOf('## TESLA / EV CAMPAIGN')
+  );
+  const campaign = PROMPT.slice(
+    PROMPT.indexOf('## TESLA / EV CAMPAIGN'),
+    PROMPT.indexOf('## WHATSAPP')
+  );
+
+  it('puts the exception inside RULE ZERO, before the language section', () => {
+    const rule = PROMPT.slice(PROMPT.indexOf('RULE ZERO'), PROMPT.indexOf('## LANGUAGE'));
+    expect(rule).toMatch(/a QUESTION about how we work is not a search/);
+  });
+
+  // The legal page is JSX, so the prompt has to repeat it. If the policy
+  // changes there, this fails here instead of the chat quoting the old one.
+  it('quotes the return window and exclusions the legal page states', () => {
+    const legal = readFileSync(
+      join(process.cwd(), 'src/app/(shop)/legal-policies/page.tsx'),
+      'utf8'
+    ).replace(/\s+/g, ' ');
+
+    expect(legal).toContain('within 14 days of delivery if tires are unused and unmounted');
+    expect(policies).toMatch(/within 14 days of\s+delivery if the tires are unused and unmounted/);
+    expect(legal).toContain('normal wear, road hazards, or misuse');
+    expect(policies).toMatch(/Normal wear,\s+punctures, road hazards, impact damage and misuse/);
+  });
+
+  it('admits what it does not know instead of guessing', () => {
+    expect(policies).toMatch(/alignment[^#]*You do NOT know the\s+price/);
+    expect(policies).toMatch(/you do NOT know whether a tire came from a\s+lease/);
+    expect(policies).toMatch(/never\s+promise a number of days/);
+  });
+
+  it('carries every campaign FAQ and keeps them to the campaign tires', () => {
+    expect(campaign).toContain('${EV_CAMPAIGN_FAQS.map(');
+    expect(campaign).toContain('${TESLA_SIZES.map(');
+    expect(campaign).toMatch(/ONLY about those campaign tires/);
+  });
+});

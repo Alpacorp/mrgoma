@@ -33,6 +33,11 @@ describe('buildStoreDirectory', () => {
     }
   });
 
+  it('says which stores are in Miami and which in Orlando (065)', () => {
+    expect(directory.match(/^City: Miami$/gm)).toHaveLength(5);
+    expect(directory.match(/^City: Orlando$/gm)).toHaveLength(2);
+  });
+
   it('points at the Business Profile links the site uses', () => {
     for (const store of locationsConfig) {
       expect(directory).toContain(store.mapLink);

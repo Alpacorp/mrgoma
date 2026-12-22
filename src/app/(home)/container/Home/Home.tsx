@@ -18,6 +18,7 @@ import SearchContainer from '@/app/ui/sections/SearchContainer/SearchContainer';
 import {
   FAMILY_OWNED,
   FOUNDED_YEAR,
+  HOME_SUBHEAD,
   HOME_TRUST_CLAIMS,
   INVENTORY_NETWORK,
   INVENTORY_NETWORK_FIGURE,
@@ -49,8 +50,12 @@ const SERVICE_IMAGES: Record<string, string> = {
  * `How to Buy Used Tires: The Complete Guide` after that name was retired, and
  * why one guide appeared under two names across two card grids. Naming the slugs
  * and reading the rest from the config leaves one source for a guide's facts.
+ *
+ * The EV guide leads for the December 2026 campaign (065). It was added, not
+ * swapped in: dropping a card would drop that guide's link from the home page.
  */
 const FEATURED_GUIDE_SLUGS = [
+  'ev-tires-tesla',
   'how-to-buy-used-tires',
   'used-vs-new-tires',
   'best-tires-for-uber-lyft-drivers',
@@ -215,10 +220,17 @@ const Home: FC = () => {
               raw HTML rather than inside the client search component (which
               paints at opacity-0 until hydration). Tires-only by decision — the
               wider service range lives on /services and would dilute our
-              strongest query. */}
+              strongest query. No city since 065 (client's request): the shop
+              sells nationwide. The line below and the <title> name them. */}
             <h1 className="text-center text-3xl sm:text-5xl font-black tracking-tight text-white uppercase [text-shadow:_0px_4px_10px_rgb(0_0_0_/_0.6)]">
-              New &amp; Used Tires in <span className="text-[#9dfb40]">Miami &amp; Orlando</span>
+              New &amp; Used Tires{' '}
+              <span className="block text-[clamp(1.375rem,7vw,1.875rem)] text-[#9dfb40] sm:text-5xl">
+                at Unbeatable Prices
+              </span>
             </h1>
+            <p className="mt-3 text-center text-base sm:text-xl font-medium text-balance text-white [text-shadow:_0px_2px_6px_rgb(0_0_0_/_0.7)]">
+              {HOME_SUBHEAD}
+            </p>
 
             {/* The claims Google turns into the snippet. Plain server-rendered
               text — no image, no extra font, no client JS. */}
@@ -367,7 +379,7 @@ const Home: FC = () => {
                 All guides →
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {FEATURED_GUIDES.map(guide => (
                 <Link
                   key={guide.slug}

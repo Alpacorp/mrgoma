@@ -141,8 +141,8 @@ from the browser on `www.mrgomatires.com`, browse-only.
 
 **Still open:**
 
-- **T14 (second half):** time the next ordinary deploy to see the
-  steady-state cost.
+- ~~**T14 (second half)**~~ — done. The next ordinary deploy that kept Vercel's
+  cache (`dpl_23NWf4…`, feature 063, 2026-12-07) took **80.0 s**.
 - **Optional:** one redeploy without build cache would drop the stale 376 MB
   cache. Not urgent: Next ignores it, and the upload took only 7 s.
 

@@ -58,7 +58,11 @@ vi.mock('@anthropic-ai/sdk', () => ({
 }));
 
 import { fetchTiresServer } from '@/app/(shop)/tires/utils/fetchTiresServer';
-import { PUBLIC_EXAMPLE_QUERIES } from '@/app/ui/components/AiChat/exampleQueries';
+import { isSpanish } from '@/app/api/_lib/aiChat/language';
+import {
+  PUBLIC_EXAMPLE_QUERIES,
+  PUBLIC_MORE_QUERIES,
+} from '@/app/ui/components/AiChat/exampleQueries';
 
 import { POST } from './route';
 
@@ -250,21 +254,36 @@ describe('the dimensions reported', () => {
 });
 
 describe('the prompts the chat advertises', () => {
-  // AC16. Three of the seven suggestions the interface offers a new visitor were
-  // partial filters the assistant refused to honour. Driving the cases from the
-  // array means a prompt added later without support fails here.
+  // AC16. Driving the cases from the arrays means a prompt added later without
+  // support fails here. `null` = a question answered in text, not a search (065).
   const CASES: Record<string, Record<string, unknown> | null> = {
-    '205/55/16 nuevas Michelin': { w: 205, s: 55, d: 16, condition: 'new', brands: 'Michelin' },
-    'used Michelin aro 17': { d: 17, condition: 'used', brands: 'Michelin' },
-    'usadas menos de $50': { condition: 'used', maxPrice: 50 },
-    '¿qué diferencia hay entre nueva y usada?': null,
-    '195/65/15 with more than 50% life': { w: 195, s: 65, d: 15, minRemainingLife: 50 },
-    Pirelli: { brands: 'Pirelli' },
-    'used tires under $80': { condition: 'used', maxPrice: 80 },
+    'Used Michelin tires under $100': { condition: 'used', brands: 'Michelin', maxPrice: 100 },
+    '255/45/19 tires for my Tesla': { w: 255, s: 45, d: 19 },
+    'New vs. used tires: how much can I save?': null,
+    'Can I get free shipping on my tires?': null,
+    'How much does a wheel alignment cost?': null,
+    '¿Tienen llantas usadas con garantía?': null,
+    'I need used tires with at least 6/32': { minTreadDepth: 6 },
+    'Where are you located in Miami?': null,
+    "What's the warranty?": null,
+    'How fast can you ship my order?': null,
+    "What's your return policy?": null,
+    'Do you carry used off-lease return tires?': null,
   };
 
   it('covers every prompt the component offers', () => {
-    expect(Object.keys(CASES).sort()).toEqual([...PUBLIC_EXAMPLE_QUERIES].sort());
+    expect(Object.keys(CASES).sort()).toEqual(
+      [...PUBLIC_EXAMPLE_QUERIES, ...PUBLIC_MORE_QUERIES].sort()
+    );
+  });
+
+  // The client asked for English first and a single example in Spanish.
+  it('suggests exactly one question in Spanish, among the first six', () => {
+    const spanish = (q: string) => isSpanish([{ role: 'user', content: q }]);
+
+    expect(PUBLIC_EXAMPLE_QUERIES).toHaveLength(6);
+    expect(PUBLIC_EXAMPLE_QUERIES.filter(spanish)).toHaveLength(1);
+    expect(PUBLIC_MORE_QUERIES.filter(spanish)).toHaveLength(0);
   });
 
   for (const [prompt, toolInput] of Object.entries(CASES)) {
@@ -420,10 +439,7 @@ describe('find_sets (044)', () => {
       )
     ).json();
 
-    expect(body.sets.map((c: { cities: string[] }) => c.cities)).toEqual([
-      ['Orlando'],
-      ['Miami'],
-    ]);
+    expect(body.sets.map((c: { cities: string[] }) => c.cities)).toEqual([['Orlando'], ['Miami']]);
   });
 
   it('answers in Spanish (AC9)', async () => {

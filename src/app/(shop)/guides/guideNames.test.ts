@@ -65,6 +65,6 @@ describe('every guide is named consistently where it matters', () => {
       expect(guide.heading.trim()).not.toBe('');
       expect(guide.cardName.trim()).not.toBe('');
     }
-    expect(guides).toHaveLength(7);
+    expect(guides).toHaveLength(8);
   });
 });

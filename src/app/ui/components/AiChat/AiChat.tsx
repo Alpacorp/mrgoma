@@ -66,10 +66,15 @@ import { useAiChat } from './hooks/useAiChat';
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** The assistant's name, on screen and for screen readers (065). */
+const ASSISTANT_NAME = 'AI Tire Assistant';
+
 interface AiChatProps {
   apiEndpoint?: string;
   redirectBasePath?: string;
   exampleQueries?: string[];
+  /** Suggested questions shown only after "More questions" is pressed. */
+  moreQueries?: string[];
   /**
    * Which assistant this is — the public storefront one or the internal
    * dashboard one. Rides along on every event so staff activity can be told
@@ -88,12 +93,14 @@ export default function AiChat({
   apiEndpoint,
   redirectBasePath,
   exampleQueries = DASHBOARD_EXAMPLE_QUERIES,
+  moreQueries = [],
   surface,
 }: AiChatProps) {
   if (process.env.NEXT_PUBLIC_AI_CHAT_ENABLED !== 'true') return null;
 
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
+  const [showMore, setShowMore] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -244,9 +251,9 @@ export default function AiChat({
               </span>
               <div>
                 <p id="aichat-title" className="font-semibold text-sm">
-                  AI Inventory Assistant
+                  {ASSISTANT_NAME}
                 </p>
-                <p className="text-xs text-green-100">Spanish or English</p>
+                <p className="text-xs text-green-100">English or Spanish</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -289,11 +296,11 @@ export default function AiChat({
             aria-relevant="additions"
           >
             {messages.length === 0 && (
-              <div className="flex flex-col items-center justify-center h-full text-center space-y-3">
+              <div className="flex flex-col items-center justify-center min-h-full text-center space-y-3">
                 <span className="text-4xl">✨</span>
                 <p className="font-medium text-gray-600 text-sm">Try one of these:</p>
                 <div className="space-y-1.5 w-full">
-                  {exampleQueries.map(q => (
+                  {[...exampleQueries, ...(showMore ? moreQueries : [])].map(q => (
                     <button
                       key={q}
                       type="button"
@@ -307,6 +314,18 @@ export default function AiChat({
                       {q}
                     </button>
                   ))}
+                  {moreQueries.length > 0 && !showMore && (
+                    <button
+                      type="button"
+                      onClick={() => setShowMore(true)}
+                      data-track="ai_chat_more_examples"
+                      data-track-category="ai_chat"
+                      data-track-surface={surface}
+                      className="cursor-pointer w-full min-h-[44px] text-xs font-semibold text-green-700 hover:text-green-800 underline underline-offset-2"
+                    >
+                      More questions
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -426,7 +445,7 @@ export default function AiChat({
             type="button"
             onClick={() => setIsOpen(false)}
             className="cursor-pointer w-12 h-12 rounded-full bg-gray-700 hover:bg-gray-800 shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 ring-4 ring-white"
-            aria-label="Close AI assistant"
+            aria-label={`Close ${ASSISTANT_NAME}`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -445,7 +464,7 @@ export default function AiChat({
             type="button"
             onClick={() => setIsOpen(true)}
             className="cursor-pointer relative w-16 h-16 rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 [box-shadow:0_6px_24px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
-            aria-label="Open AI assistant"
+            aria-label={`Open ${ASSISTANT_NAME}`}
             data-track="open_ai_chat"
             data-track-category="ai_chat"
             data-track-surface={surface}
@@ -462,7 +481,7 @@ export default function AiChat({
             {/* Avatar disc sits above the ring, leaving a thin gradient rim */}
             <span className="absolute inset-[3px] rounded-full overflow-hidden bg-white">
               <Image
-                alt="MrGoma AI Assistant"
+                alt=""
                 src={mrGomaAvatar || '/placeholder.svg'}
                 fill
                 className="object-cover object-top"

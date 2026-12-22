@@ -60,6 +60,12 @@ export const LOCATIONS_LABEL = '7 locations Miami & Orlando';
 export const LOCATIONS_LABEL_LONG = '7 locations in Miami & Orlando, FL';
 
 /**
+ * The line under the home headline (065). It carries the cities: the headline
+ * itself speaks to buyers anywhere in the country.
+ */
+export const HOME_SUBHEAD = `Shop online or visit our ${LOCATIONS_COUNT} locations in Miami & Orlando.`;
+
+/**
  * Confirmed by the owner on 2026-08-18.
  *
  * The site said 2007 until then, while the brand document and the external
