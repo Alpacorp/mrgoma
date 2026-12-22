@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { getGuideBySlug, guides, type GuideSection } from '@/app/(shop)/guides/guidesConfig';
 import IntentPrefetchLink from '@/app/ui/components/IntentPrefetchLink/IntentPrefetchLink';
 import JsonLd from '@/app/ui/components/JsonLd/JsonLd';
+import ReadingProgress from '@/app/ui/components/ReadingProgress/ReadingProgress';
 import { INVENTORY_NETWORK } from '@/app/utils/brandClaims';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, guideMetadata } from '@/app/utils/seo';
 import { whatsAppLink } from '@/app/utils/whatsapp';
@@ -68,7 +69,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <JsonLd data={faqJsonLd} />
       <JsonLd data={articleJsonLd} />
 
-      <main className="bg-white min-h-screen">
+      <main className="reading-progress-scope bg-white min-h-screen">
+        <ReadingProgress articleId="guide-article" />
+
         {/* Breadcrumb */}
         <nav className="bg-gray-50 border-b border-gray-200" aria-label="Breadcrumb">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-sm text-gray-500 flex-wrap">
@@ -127,7 +130,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
             {/* Main content */}
-            <article className="prose prose-gray max-w-none">
+            <article
+              id="guide-article"
+              className="reading-progress-article prose prose-gray max-w-none"
+            >
               {/* Key Facts box */}
               <div className="not-prose mb-10 border-2 border-[#9dfb40]/40 rounded-2xl p-6 bg-[#f8fff0]">
                 <h2 className="text-[#4a7a00] font-black text-base tracking-wide uppercase mb-4 flex items-center gap-2">

@@ -390,11 +390,15 @@ To be resumed after the two tracks above; no fixed order yet.
   build cache (on by default since Next 16.3) is now off, held by a guard test,
   and `tech-stack.md` has a post-deploy check. Shipped JS/CSS unchanged.
   _Deployed 2026-11-24: 63.7 s deploy, post-deploy check passed._
-- 🟡 **EV campaign (`065-ev-campaign`).** The client's December round: a home
+- ✅ **EV campaign (`065-ev-campaign`).** The client's December round: a home
   headline without cities, "AI Tire Assistant" with new suggested questions,
   store policies and 22 Tesla FAQs, and a Tesla & EV tire guide. The sitemap now
   takes its guides from `guidesConfig` instead of a hand-kept copy.
-  _Awaiting the owner's check and the client's answers (spec, open questions)._
+  _PR #227, deployed and checked 2026-12-22. The client's answers are still open
+  (spec, open questions)._
+- 🟡 **Reading progress on the guides (`066-guide-reading-progress`).** A thin bar
+  under the header that fills as the reader goes down the article, on every guide.
+  _Approved by the owner; awaiting deploy._
 - ⬜ **Document Stakeholders/Requirements** if formal sources appear.
 
 ## Recently delivered (context)
