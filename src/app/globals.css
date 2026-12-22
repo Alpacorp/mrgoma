@@ -616,3 +616,33 @@ body {
     --fade-end: var(--fade-size);
   }
 }
+
+/*
+ * Reading progress of the guides (066). The bar follows the article, not the
+ * page: `contain` runs from the article's first line under the header (4rem,
+ * the inset) to its last line on screen. Browsers without scroll-driven
+ * animations are handled in ReadingProgress.tsx. It stays on with reduced
+ * motion: it only moves as far as the reader scrolls.
+ */
+@supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+  .reading-progress-scope {
+    timeline-scope: --guide-article;
+  }
+  .reading-progress-article {
+    view-timeline: --guide-article block;
+    view-timeline-inset: 4rem 0;
+  }
+  .reading-progress-bar {
+    animation: reading-progress linear both;
+    animation-timeline: --guide-article;
+    animation-range: contain;
+  }
+}
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
