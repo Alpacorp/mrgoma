@@ -36,12 +36,32 @@ describe('Home heading outline', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
-  it('names the product and the market in the h1', () => {
+  // 065 — the client asked for a headline without cities: the shop sells
+  // nationwide. The market stays on the page, in the line right below.
+  it('names the product in the h1 and the cities only in the line below it', () => {
     render(<Home />);
     const h1 = screen.getByRole('heading', { level: 1 });
 
-    expect(h1).toHaveTextContent(/tires/i);
-    expect(h1).toHaveTextContent(/miami|florida/i);
+    expect(h1).toHaveTextContent('New & Used Tires at Unbeatable Prices');
+    expect(h1.textContent).not.toMatch(/miami|orlando|florida/i);
+    expect(h1.nextElementSibling).toHaveTextContent(
+      'Shop online or visit our 7 locations in Miami & Orlando.'
+    );
+  });
+
+  it('features the EV guide first, without dropping the other three links (065)', () => {
+    render(<Home />);
+    const links = screen
+      .getAllByRole('link')
+      .map(a => a.getAttribute('href'))
+      .filter(href => href?.startsWith('/guides/'));
+
+    expect(links).toEqual([
+      '/guides/ev-tires-tesla',
+      '/guides/how-to-buy-used-tires',
+      '/guides/used-vs-new-tires',
+      '/guides/best-tires-for-uber-lyft-drivers',
+    ]);
   });
 
   // The h1 stays tire-focused: naming the wider service range would broaden the

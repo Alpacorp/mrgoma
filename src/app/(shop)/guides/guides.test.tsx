@@ -34,7 +34,7 @@ describe('the guides list has a shape', () => {
     render(<GuidesPage />);
     const cards = screen.getAllByRole('heading', { level: 3 });
     expect(cards).toHaveLength(guides.length);
-    expect(guides.length).toBe(7);
+    expect(guides.length).toBe(8);
   });
 
   // The page's own heading, and the reason this feature exists.

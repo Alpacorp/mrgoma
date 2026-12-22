@@ -138,7 +138,7 @@ completed. The tasks that need the owner (deploy, Vercel settings) are marked �
       no cart, no forms; if the compare tray is used, clean it afterwards.
       · files: `results.md`
       · check: the outcome is recorded.
-- [ ] **T14** — Measure the deploy time from Vercel (AC7). Read
+- [x] **T14** — Measure the deploy time from Vercel (AC7). Read
       `buildingAt` → `ready` for the 062 deploy, and for the next ordinary
       deploy that keeps Vercel's cache.
       · files: `results.md`

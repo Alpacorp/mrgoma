@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
 import { getGuideBySlug, guides, type GuideSection } from '@/app/(shop)/guides/guidesConfig';
+import IntentPrefetchLink from '@/app/ui/components/IntentPrefetchLink/IntentPrefetchLink';
 import JsonLd from '@/app/ui/components/JsonLd/JsonLd';
 import { INVENTORY_NETWORK } from '@/app/utils/brandClaims';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, guideMetadata } from '@/app/utils/seo';
@@ -225,7 +226,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <ul className="space-y-3">
                   {guides
                     .filter(g => g.slug !== guide.slug)
-                    .slice(0, 4)
+                    // 5, not 4: the EV guide joined at the top (065) and every
+                    // guide keeps the internal links it already had.
+                    .slice(0, 5)
                     .map(g => (
                       <li key={g.slug}>
                         <Link
@@ -303,6 +306,33 @@ function Section({ section }: { section: GuideSection }) {
                 •
               </span>
               <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (section.type === 'links') {
+    return (
+      <div className="not-prose my-7">
+        {section.heading && (
+          <h2 className="text-xl font-black text-gray-900 tracking-tight mb-4">
+            {section.heading}
+          </h2>
+        )}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {section.links?.map(link => (
+            <li key={link.href}>
+              <IntentPrefetchLink
+                href={link.href}
+                className="flex h-full min-h-[44px] items-center justify-between gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-900 hover:border-green-500 hover:text-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 transition-colors"
+              >
+                {link.label}
+                <span aria-hidden="true" className="text-green-600">
+                  →
+                </span>
+              </IntentPrefetchLink>
             </li>
           ))}
         </ul>

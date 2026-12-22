@@ -496,7 +496,7 @@ export function contactMetadata(): Metadata {
   });
 }
 
-/** `/guides` — the hub for the seven guides. */
+/** `/guides` — the hub for the guides. */
 export function guidesMetadata(): Metadata {
   return pageMetadata({
     title: `Tire Guides: Buying, Safety & Maintenance${TITLE_SUFFIX}`,
@@ -1260,7 +1260,7 @@ export function buildLocationsJsonLd(locations: LocationSchemaInput[]): Record<s
  * from this file references {@link organizationId} correctly; the two that did
  * not were the two built somewhere else.
  *
- * **No `dateModified`.** All seven guides used to assert they were modified on
+ * **No `dateModified`.** The guides used to assert they were modified on
  * the day they were published, which `guidesConfig` cannot substantiate — it
  * holds a `publishDate` and nothing else. A date nobody maintains becomes a lie
  * the first time a guide is edited, and Google infers freshness by other means.

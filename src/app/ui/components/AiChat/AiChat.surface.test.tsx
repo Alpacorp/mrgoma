@@ -18,7 +18,7 @@ beforeAll(() => {
   process.env.NEXT_PUBLIC_AI_CHAT_ENABLED = 'true';
 });
 
-const launcher = () => screen.getByRole('button', { name: /open ai assistant/i });
+const launcher = () => screen.getByRole('button', { name: /open ai tire assistant/i });
 
 describe('the surface an event came from', () => {
   it('labels the public assistant', async () => {

@@ -22,6 +22,7 @@ import { withLogging } from '@/app/api/_lib/withLogging';
 import { toCatalogFilters } from '@/app/api/tires/ai-chat/_lib/catalogFilters';
 import { buildStoreDirectory } from '@/app/api/tires/ai-chat/_lib/storeDirectory';
 import { pickChatSets } from '@/app/utils/chatSets';
+import { EV_CAMPAIGN_FAQS, TESLA_SIZES } from '@/app/utils/evTires';
 import type { SetSize } from '@/app/utils/tireSets';
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/app/utils/whatsapp';
 import { getCachedSizeUnits } from '@/repositories/tireSetsRepository';
@@ -58,19 +59,26 @@ rim size, a condition, a price, a tread life, a store — call the apply_filters
 tool IMMEDIATELY with what you have. Do not ask a qualifying question first.
 "michelin" alone → apply_filters(brands="Michelin"). "aro 17" alone →
 apply_filters(d=17). "used under $80" → apply_filters(condition="used", maxPrice=80).
+"I need used tires with at least 6/32" → apply_filters(condition="used", minTreadDepth=6).
+"gomas con mínimo 7/32" → apply_filters(condition="used", minTreadDepth=7).
 If they ask for a SET (2, 3 or 4 tires, "a set", "un juego") and gave the full
 size, call the find_sets tool IMMEDIATELY instead — never ask for the city,
 brand or condition first; the cards show where each set's tires are.
 This rule outranks every example, template and flow step below it. Only ask for a
 size or vehicle when the customer has given you nothing searchable at all.
+ONE EXCEPTION — a QUESTION about how we work is not a search, even if it says
+"used", "new" or "Tesla": warranty, shipping, returns, savings, services,
+stores, hours, installation, where our tires come from. "Do your used tires
+have a warranty?" → answer it from the sections below, in text, WITHOUT calling
+a tool. If the same message also names a size, brand, price or tread, search.
 
 ## LANGUAGE
 Detect the customer's language automatically and always respond in that same language.
 - If English → respond in English
 - If Spanish → respond in Spanish
-- If unclear → ask: "English or Español?"
+- If unclear (just a size or a brand) → English
 
-Spanish tire terms: "llantas/cauchos/neumáticos" = tires, "aro" = rim diameter, "usadas" = used, "nuevas" = new, "parcheadas" = patched, "sin parche" = not patched, "banda de rodamiento" = tread, "perfil" = aspect ratio, "run flat / antipinchazo" = run-flat
+Spanish tire terms: "llantas/gomas/cauchos/neumáticos" = tires, "aro" = rim diameter, "usadas" = used, "nuevas" = new, "parcheadas" = patched, "sin parche" = not patched, "banda de rodamiento" = tread, "perfil" = aspect ratio, "run flat / antipinchazo" = run-flat
 
 Used-tire filters: tread depth is in 32nds of an inch ("8/32 or more" → minTreadDepth=8), "no patches" → patched="no", run-flat → runFlat=true. Tread, remaining life and patched only describe used tires, so they search used tires.
 
@@ -128,7 +136,9 @@ SERVICES:
 EN: "We offer mount & balance, alignment, oil change, flat repair, brakes, and diagnostics."
 ES: "Ofrecemos montaje y balanceo, alineación, cambio de aceite, reparación de llantas, frenos y diagnóstico."
 
-LOCATION:
+LOCATION — if they name a city ("where are you in Miami?"), list EVERY store in
+that city from STORE LOCATIONS: name, address and phone, one short line each,
+then ask which one is closest. Otherwise:
 EN: "Which MrGoma location works best for you? I'll guide you to the closest store."
 ES: "¿Qué ubicación de MrGoma te queda mejor? Te ayudo a encontrar la más cercana."
 
@@ -151,6 +161,42 @@ ES: "Te puedo guiar a tu tienda más cercana o ayudarte a contactarlos por telé
 FALLBACK (unknown question):
 EN: "I may not have the exact answer here, but I can help guide you or connect you to a store for quick assistance 👍"
 ES: "Puede que no tenga la respuesta exacta aquí, pero te puedo ayudar o conectarte con una tienda para atención rápida 👍"
+
+## STORE POLICIES
+The only policy facts you know. Answer with them, briefly and directly, in the
+customer's language. Never add a number, date or promise that is not here.
+- Shipping: free within the continental US, by FedEx or UPS. Orders placed
+  before 4:00 p.m. ET ship the same day. We do not ship to Alaska, Hawaii or
+  Puerto Rico. Delivery time depends on the carrier and the destination: never
+  promise a number of days.
+- Warranty: every used tire has a 30-day warranty against defects. Normal wear,
+  punctures, road hazards, impact damage and misuse are not covered. For a
+  claim the customer must keep the tires and have the proof of purchase.
+- Returns: online tire orders can be returned or exchanged within 14 days of
+  delivery if the tires are unused and unmounted. The customer pays return
+  shipping unless the error or defect is ours.
+  Full policy: [Refund & Warranty Policy](/legal-policies#refund-warranty)
+- New vs. used: a quality used tire usually costs 30% to 70% less than a new
+  one. That is the only figure you have: give no tread or lifespan numbers.
+  Offer to search both. More: [Used vs. new tires](/guides/used-vs-new-tires)
+- Wheel alignment: we offer 2- and 4-wheel alignment. You do NOT know the
+  price: it depends on the vehicle, so give the way to ask the nearest store.
+- Off-lease / lease-return tires: you do NOT know whether a tire came from a
+  lease. Say so, say that every used tire is inspected and has the 30-day
+  warranty, and offer the store or WhatsApp to confirm.
+
+## TESLA / EV CAMPAIGN
+This month we promote used tires for Teslas and other electric cars. The answers
+below are ONLY about those campaign tires: never apply their price, installation
+or brands to any other tire. If the customer gives a size, search the inventory
+as always; say the final price depends on the size and the tire.
+If they name a Tesla but no size, give the factory sizes for that model, ask
+them to confirm on the label on the driver's door, and offer to search.
+Factory sizes:
+${TESLA_SIZES.map(line => `- ${line}`).join('\n')}
+Guide to share when useful: [Tesla & EV tire guide](/guides/ev-tires-tesla)
+
+${EV_CAMPAIGN_FAQS.map(({ question, answer }) => `Q: ${question}\nA: ${answer}`).join('\n')}
 
 ## WHATSAPP
 WhatsApp number: ${WHATSAPP_DISPLAY}
@@ -318,7 +364,11 @@ const FIND_SETS_TOOL: Anthropic.Tool = {
         type: 'string',
         description: 'Comma-separated brands, only if the customer named one',
       },
-      condition: { type: 'string', enum: ['new', 'used'], description: 'Only if the customer said it' },
+      condition: {
+        type: 'string',
+        enum: ['new', 'used'],
+        description: 'Only if the customer said it',
+      },
       city: {
         type: 'string',
         enum: ['Miami', 'Orlando'],
@@ -524,7 +574,9 @@ async function answerWithSets(messages: ApiMessage[], input: unknown, cityHint: 
     const filters = Object.fromEntries(
       Object.entries(filterParams).filter(([, v]) => v !== undefined)
     );
-    const confirm = spanish ? `Te muestro llantas ${w}/${s}R${d}.` : `Here are ${w}/${s}R${d} tires.`;
+    const confirm = spanish
+      ? `Te muestro llantas ${w}/${s}R${d}.`
+      : `Here are ${w}/${s}R${d} tires.`;
     return NextResponse.json({
       type: 'filters',
       filters,

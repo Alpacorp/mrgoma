@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { guides } from '@/app/(shop)/guides/guidesConfig';
 import { absUrl, getSiteUrl } from '@/app/utils/seo';
 import { slugify, buildTireSlug } from '@/app/utils/tireSlug';
 import { fetchActiveTireIds, fetchBrands, fetchSizes } from '@/repositories/tiresRepository';
@@ -25,15 +26,8 @@ const LOCATION_SLUGS = [
   'east-orlando',
 ];
 
-const GUIDE_SLUGS = [
-  'how-to-buy-used-tires',
-  'used-tire-safety-checklist',
-  'how-to-read-tire-size',
-  'how-long-do-used-tires-last',
-  'used-vs-new-tires',
-  'best-tires-for-uber-lyft-drivers',
-  'rideshare-tire-maintenance-schedule',
-];
+// From the config, so a new guide reaches Google without a second edit (065).
+const GUIDE_SLUGS = guides.map(guide => guide.slug);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

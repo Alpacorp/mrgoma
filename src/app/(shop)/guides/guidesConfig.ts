@@ -1,10 +1,13 @@
+import { TESLA_SIZES } from '@/app/utils/evTires';
 import { WHATSAPP_DISPLAY } from '@/app/utils/whatsapp';
 
 export type GuideSection = {
   heading?: string;
-  type: 'text' | 'list' | 'keyFacts' | 'callout';
+  type: 'text' | 'list' | 'keyFacts' | 'callout' | 'links';
   content?: string;
   items?: string[];
+  /** For `links`: pages of this site the reader can go to next. */
+  links?: { label: string; href: string }[];
 };
 
 export type Guide = {
@@ -34,6 +37,128 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  {
+    // First in the list on purpose: December 2026 is the EV campaign (065), and
+    // the order here is the order on `/guides` and in each guide's sidebar.
+    slug: 'ev-tires-tesla',
+    heading: 'Tires for Tesla and Other Electric Cars: What to Know',
+    cardName: 'Tesla & EV Tires: What to Know',
+    metaTitle: 'Tesla & EV Tires: Sizes, Wear & Used Options',
+    metaDescription:
+      'Why electric cars need the right tires, the factory sizes for each Tesla model, and how to buy like-new used EV tires with a 30-day warranty.',
+    category: 'buying-guide',
+    categoryLabel: 'Electric Vehicles',
+    readTime: '6 min read',
+    publishDate: '2026-12-22',
+    intro:
+      'An electric car is heavier and pulls harder from a stop than a similar gas car, and it is so quiet that you hear the road. Its tires have to handle all three. Here is what makes an EV tire different, which sizes Teslas use, and how to choose a used one safely.',
+    keyFacts: [
+      'Michelin estimates that EVs wear their tires about 20% faster than comparable gas cars',
+      'Tesla recommends rotating every 6,250 miles, or sooner if tread depth differs by 2/32" or more',
+      'A "T" mark on the sidewall (T0, T1, T2…) identifies a tire made to Tesla\'s specification',
+      "Match the size, load index and speed rating on the label on the driver's door",
+      'Many EV tires have foam inside to reduce road noise',
+    ],
+    sections: [
+      {
+        heading: 'What Makes an EV Tire Different',
+        type: 'list',
+        items: [
+          'It carries more weight. A battery pack is heavy, so EV tires are usually XL (extra load) or HL (high load) versions of a size.',
+          'It handles instant torque. An electric motor delivers full pull from a stop, which scrubs tread faster if you accelerate hard.',
+          'It rolls more easily. Lower rolling resistance means less energy used per mile, and that helps range.',
+          'It is quieter. With no engine noise to cover it, road noise stands out. Many EV tires have a layer of acoustic foam inside. Continental calls it ContiSilent and Pirelli calls it PNCS.',
+        ],
+      },
+      {
+        heading: 'Do You Have to Use EV Tires?',
+        type: 'text',
+        content:
+          'Not always. What you cannot skip is the right size, load index and speed rating: a tire rated below what your car requires is not safe on it. Beyond that, a regular tire with the correct ratings will work, but you may notice more road noise and less range. Tires designed for EVs avoid most of that trade-off.',
+      },
+      {
+        heading: 'Factory Tire Sizes by Tesla Model',
+        type: 'list',
+        items: [...TESLA_SIZES],
+      },
+      {
+        heading: 'Check your car before you buy',
+        type: 'callout',
+        content:
+          "Tesla has changed sizes between years and trims, and a previous owner may have changed the wheels. The label on the driver's door shows the size, load index and pressure for your car. When front and rear sizes differ, tires cannot be moved from front to back.",
+      },
+      {
+        heading: 'Shop Popular Tesla Sizes',
+        type: 'links',
+        links: [
+          { label: '255/45R19 — Model Y, Model S front', href: '/tires/size/255-45-19' },
+          { label: '275/45R20 — Model X rear', href: '/tires/size/275-45-20' },
+          { label: '235/40R19 — Model 3', href: '/tires/size/235-40-19' },
+          { label: '235/45R18 — Model 3', href: '/tires/size/235-45-18' },
+        ],
+      },
+      {
+        heading: 'How to Read the "T" Mark',
+        type: 'text',
+        content:
+          'Tires developed with Tesla carry a "T" and a number on the sidewall. T0 is the first approved version of that tire, and T1, T2 and later are updates to it. The number only compares versions of the same tire: a T1 from one brand is not necessarily newer than a T0 from another. Pirelli, Continental, Michelin, Hankook, Goodyear and Bridgestone all make tires for Tesla.',
+      },
+      {
+        heading: 'Are Used Tires a Good Idea for an EV?',
+        type: 'text',
+        content:
+          'They can be. EV tires cost more than average and wear sooner, so a like-new used one with most of its tread left can save you a lot. The checks are the same as for any used tire: measured tread depth, the DOT date code, no sidewall damage and no unsafe repairs. For an EV, add two more: the load index, and that the foam inside is whole and firmly attached.',
+      },
+      {
+        heading: 'Making EV Tires Last',
+        type: 'list',
+        items: [
+          'Check the pressure every month. Low pressure cuts both range and tread life.',
+          'Rotate every 6,250 miles if all four tires are the same size.',
+          'Get the alignment checked once a year, and after any hard hit from a pothole or curb.',
+          'Accelerate smoothly. It is the cheapest way to save tread on an electric car.',
+          'Use a shop that knows how to lift an EV: the lifting points protect the battery under the floor.',
+        ],
+      },
+      {
+        heading: 'EV Tires at MrGoma',
+        type: 'callout',
+        content: `We carry inspected used EV tires, mostly Pirelli and Continental, each backed by a 30-day warranty against defects. Tell us your model and size on WhatsApp at ${WHATSAPP_DISPLAY} and we can send you photos of the actual tires.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'What tires does a Tesla Model Y use?',
+        answer:
+          "From the factory, the Model Y uses 255/45R19 on 19-inch wheels, 255/40R20 on 20-inch wheels, and 255/35R21 front with 275/35R21 rear on 21-inch wheels. Confirm yours on the label on the driver's door.",
+      },
+      {
+        question: 'Can I put regular tires on a Tesla?',
+        answer:
+          'Yes, if the size, load index and speed rating match what your car requires. You may notice more road noise and somewhat less range than with tires designed for electric vehicles.',
+      },
+      {
+        question: 'Will different tires change the range of my Tesla?',
+        answer:
+          'They can. Tires with low rolling resistance help range, and worn or under-inflated ones reduce it. The actual difference depends on the tire, its condition and how you drive.',
+      },
+      {
+        question: 'Can I replace just one tire on an electric car?',
+        answer:
+          'It depends on the tread left on the others. If they are close to the new one, one tire can be enough; if not, replace two or four. We can measure your tires and help you decide.',
+      },
+      {
+        question: 'Can MrGoma install tires on a Tesla?',
+        answer:
+          'Yes. All five of our Miami locations have the equipment and experience to lift and service Tesla vehicles, following the lifting procedures that protect the battery. We also service Tesla tire pressure sensors and offer wheel alignment.',
+      },
+      {
+        question: 'Do used EV tires come with a warranty?',
+        answer:
+          'Yes. Our used tires have a 30-day warranty against tire defects. Punctures, road hazards and impact damage are not covered.',
+      },
+    ],
+  },
   {
     slug: 'how-to-buy-used-tires',
     heading: 'How to Buy Used Tires',

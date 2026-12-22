@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 
-import { PUBLIC_EXAMPLE_QUERIES } from './exampleQueries';
+import { PUBLIC_EXAMPLE_QUERIES, PUBLIC_MORE_QUERIES } from './exampleQueries';
 
 // Lazy-load the chat bundle so it stays out of the initial payload on every page.
 const AiChat = dynamic(() => import('@/app/ui/components/AiChat/AiChat'), { ssr: false });
@@ -30,6 +30,7 @@ export default function SiteAiChat() {
       apiEndpoint="/api/tires/ai-chat"
       redirectBasePath="tires"
       exampleQueries={PUBLIC_EXAMPLE_QUERIES}
+      moreQueries={PUBLIC_MORE_QUERIES}
       surface="site"
     />
   );

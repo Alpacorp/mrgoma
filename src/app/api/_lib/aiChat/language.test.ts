@@ -9,6 +9,11 @@ describe('isSpanish', () => {
     expect(isSpanish([user('busco llantas usadas aro 17')])).toBe(true);
   });
 
+  it('recognises "gomas", but not the name of the shop', () => {
+    expect(isSpanish([user('gomas 235/45/18')])).toBe(true);
+    expect(isSpanish([user('is Mr Goma open? do you like MrGoma tires')])).toBe(false);
+  });
+
   it('leaves an English request in English', () => {
     expect(isSpanish([user('looking for 17 inch tires')])).toBe(false);
   });
